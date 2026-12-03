@@ -1,10 +1,14 @@
+const runBotRagQuery = require('../ia/telegram/bot-rag.js')
+
 const services = {
   ragTelegramChatService: new (require('../services/telegram-chat-service'))({
     userEntity: 'user',
     telegramBotToken: process.env.TELEGRAM_RAG_BOT_TOKEN,
     chatId: null,
     requiresVerification: false,
-    onTextCallback: null
+    onTextCallback: async (userText) => {
+      return await runBotRagQuery(userText)
+    }
   }),
   errorsTelegramChatService: new (require('../services/telegram-chat-service'))({
     userEntity: 'user',
@@ -15,7 +19,7 @@ const services = {
   })
 }
 
-function createServiceMiddleware (serviceName) {
+function createServiceMiddleware(serviceName) {
   return (req, res, next) => {
     req[serviceName] = services[serviceName]
     next()
