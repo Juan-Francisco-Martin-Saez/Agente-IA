@@ -58,14 +58,14 @@ function syncChatState() {
     }
   }
 
+  // El chat no muestra pantallas ni textos de espera.
   if (status) {
-    if (hasMessages) {
-      status.setAttribute("visible", "");
-      status.setAttribute("chat-has-messages", "");
-    } else {
-      status.removeAttribute("visible");
-      status.removeAttribute("chat-has-messages");
-    }
+    status.removeAttribute("visible");
+    status.removeAttribute("chat-has-messages");
+  }
+
+  if (conversation) {
+    conversation.toggleAttribute("has-messages", hasMessages);
   }
 
   if (chatInput) {

@@ -1,3 +1,12 @@
+<<<<<<< HEAD
+/node_modules
+/src/scripts/imports/input
+/src/scripts/imports/output
+.env
+package-lock.json
+/chroma-data
+=======
 .env
 /node_modules
 package-lock.json
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf

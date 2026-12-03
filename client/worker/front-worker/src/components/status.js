@@ -119,8 +119,7 @@ class ChatStatus extends HTMLElement {
 
       </style>
 
-
-      <div class="search-status-container">
+ <!--    *-<div class="search-status-container">
         <p class="search-status">
           Tu consulta está en proceso...
         </p>
@@ -140,7 +139,7 @@ class ChatStatus extends HTMLElement {
           probablemente sea mi dignidad intentando
           mantenerse conectada.
         </p>
-      </div>
+     </div> --> 
     `;
 
 

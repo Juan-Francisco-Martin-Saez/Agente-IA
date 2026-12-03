@@ -22,6 +22,14 @@ class ChatConversation extends HTMLElement {
           transition: color 0.3s ease;
         }
 
+        :host(:not([has-messages])) .conversation-container {
+          justify-content: center;
+        }
+
+        :host([has-messages]) .conversation-container {
+          justify-content: flex-start;
+        }
+
         .chat-conversation {
           width: 100%;
           height: 100%;
@@ -42,11 +50,11 @@ class ChatConversation extends HTMLElement {
           min-width: 0;
           min-height: 100%;
           margin: 0 auto;
-          padding: 2rem 1.25rem;
+          padding: 2rem 1.25rem 12px;
           display: flex;
           flex: 1 1 auto;
           flex-direction: column;
-          justify-content: center;
+          justify-content: flex-start;
           align-items: center;
           box-sizing: border-box;
           color: hsl(0, 0%, 96%);
@@ -63,7 +71,7 @@ class ChatConversation extends HTMLElement {
 
         ::slotted(chat-welcome) {
           flex-shrink: 0;
-          transform: translateY(-9rem);
+          transform: translateY(-5rem);
         }
 
         ::slotted(chat-status) {
@@ -135,6 +143,17 @@ class ChatConversation extends HTMLElement {
           overflow-wrap: anywhere;
         }
 
+<<<<<<< HEAD
+        .api-message.thinking { display: flex; align-items: center; gap: .65rem; }
+        .thinking-dots { display: inline-flex; gap: .25rem; align-items: center; }
+        .thinking-dots span { width: .35rem; height: .35rem; border-radius: 50%; background: currentColor; animation: chat-dot 1s infinite ease-in-out; opacity: .3; }
+        .thinking-dots span:nth-child(2) { animation-delay: .16s; }
+        .thinking-dots span:nth-child(3) { animation-delay: .32s; }
+        @keyframes chat-dot { 0%, 65%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+        @media (prefers-reduced-motion: reduce) { .thinking-dots span { animation: none; opacity: .75; } }
+
+=======
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf
         .api-message.user {
           align-self: flex-end;
           background: hsl(0, 0%, 20%);
@@ -162,7 +181,7 @@ class ChatConversation extends HTMLElement {
           }
 
           ::slotted(chat-welcome) {
-            transform: translateY(-9rem);
+            transform: translateY(-5rem);
           }
 
         }
@@ -314,11 +333,18 @@ class ChatConversation extends HTMLElement {
 
   }
 
+<<<<<<< HEAD
+  scrollToBottom(force = true) {
+    const area = this.chatConversation;
+    const nearBottom = area.scrollHeight - area.scrollTop - area.clientHeight < 130;
+    if (force || nearBottom) area.scrollTop = area.scrollHeight;
+=======
   scrollToBottom() {
 
     this.chatConversation.scrollTop =
       this.chatConversation.scrollHeight;
 
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf
   }
 
   // Convierte JSON anidado en un objeto JavaScript.
@@ -485,6 +511,24 @@ class ChatConversation extends HTMLElement {
       this.sending = true;
       const generation = this.generation;
       this.addMessage(message, "user");
+<<<<<<< HEAD
+      const thinking = this.addMessage("", "assistant thinking");
+      // Cada nueva consulta lleva la conversación al último mensaje.
+      // Se repite tras el renderizado para contemplar cambios de altura.
+      this.scrollToBottom(true);
+      requestAnimationFrame(() => {
+        if (generation === this.generation) this.scrollToBottom(true);
+      });
+      thinking.innerHTML = '<span>Pensando respuesta</span><span class="thinking-dots" aria-label="Cargando"><span></span><span></span><span></span></span>';
+      this.scrollToBottom(true);
+
+      try {
+        const base = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "";
+        const result = await fetch(`${base}/api/worker/messages`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userQuery: message })
+=======
 
       try {
         const base = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "";
@@ -492,14 +536,28 @@ class ChatConversation extends HTMLElement {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ prompt: message })
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf
         });
         const data = await result.json();
         if (!result.ok) throw new Error(data?.error || `HTTP ${result.status}`);
         if (generation !== this.generation) return;
 
+<<<<<<< HEAD
+        const filteredData = {
+           prompt: message,
+           status: data.status || null,
+           response: data.answer || "",
+           sources: Array.isArray(data.sources) ? data.sources : []
+         };
+         if (!filteredData.response.trim()) throw new Error("El motor no devolvió una respuesta válida");
+        this.lastResponse = filteredData;
+        console.log("Respuesta procesada:", filteredData);
+        thinking.remove();
+=======
         const filteredData = this.filterResponse(data, message);
         this.lastResponse = filteredData;
         console.log("Respuesta procesada:", filteredData);
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf
         const reply = this.addMessage("", "assistant");
         await this.typeResponse(reply, filteredData.response, generation);
         if (generation === this.generation) {
@@ -510,11 +568,19 @@ class ChatConversation extends HTMLElement {
           }));
         }
       } catch (error) {
+<<<<<<< HEAD
+        thinking.remove();
+=======
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf
         console.error("Error de consulta:", error);
         if (generation === this.generation) {
           this.addMessage("No se pudo obtener la respuesta: " + error.message, "assistant");
         }
       } finally {
+<<<<<<< HEAD
+        thinking.remove();
+=======
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf
         this.sending = false;
         input?.finishSend?.();
         this.scrollToBottom();
@@ -529,7 +595,11 @@ class ChatConversation extends HTMLElement {
     for (let i = 0; i < chars.length; i += step) {
       if (generation !== this.generation || !element.isConnected) return;
       element.textContent += chars.slice(i, i + step).join("");
+<<<<<<< HEAD
+      this.scrollToBottom(false);
+=======
       this.scrollToBottom();
+>>>>>>> 6334b3c07dd5a76aa4d5af48df3fb52492c025bf
       await new Promise(resolve => setTimeout(resolve, 14));
     }
   }

@@ -23,9 +23,20 @@ class ChatInput extends HTMLElement {
         }
 
         :host([has-messages]) {
+          position: relative;
+          flex: 0 0 auto;
           top: auto;
-          bottom: 7rem;
+          bottom: auto;
+          left: auto;
+          right: auto;
           transform: none;
+          margin-top: 0;
+          margin-bottom: 0;
+          z-index: 1;
+        }
+
+        :host([has-messages]) .chat-input-section {
+          padding-bottom: 0;
         }
 
         .chat-input-section {
@@ -239,7 +250,7 @@ class ChatInput extends HTMLElement {
 
           :host([has-messages]) {
             top: auto;
-            bottom: 7rem;
+            bottom: auto;
             transform: none;
           }
         }
@@ -269,7 +280,7 @@ class ChatInput extends HTMLElement {
 
           :host([has-messages]) {
             top: auto;
-            bottom: 7rem;
+            bottom: auto;
             transform: none;
           }
         }
@@ -303,7 +314,7 @@ class ChatInput extends HTMLElement {
           }
 
           :host([has-messages]) {
-            bottom: 6rem;
+            bottom: auto;
           }
         }
 
@@ -313,7 +324,7 @@ class ChatInput extends HTMLElement {
           }
 
           :host([has-messages]) {
-            bottom: 5rem;
+            bottom: auto;
           }
         }
       </style>
